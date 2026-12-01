@@ -232,6 +232,38 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
 .lower-bar .tm{color:var(--text-3);font:10px/1 inherit;margin-left:auto}
 .lower-bar .abtn{padding:4px 10px;border-radius:var(--radius-sm);font:600 10px/1 inherit;
   background:var(--cyan-dim);color:var(--text);border:none;cursor:pointer;margin-left:auto}
+
+/* ═══ THEME DRAWER ═══ */
+.theme-drawer{position:fixed;right:0;top:0;bottom:0;width:290px;background:var(--surface);
+  border-left:1px solid var(--border);z-index:20;display:flex;flex-direction:column;
+  transform:translateX(100%);overflow-y:auto;transition:transform .2s}
+.theme-drawer.open{transform:translateX(0)}
+.td-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;
+  border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);z-index:1}
+.td-head h3{font:600 14px/1.2 inherit;color:var(--text)}
+.td-x{background:none;border:none;color:var(--text-3);font-size:20px;cursor:pointer;padding:4px 8px}
+.td-x:hover{color:var(--text)}
+.td-s{padding:12px 16px;border-bottom:1px solid var(--border)}
+.td-s h4{font:600 9px/1.3 inherit;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.td-r{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.td-r label{font:400 12px/1.3 inherit;color:var(--text-2)}
+.td-r input[type=color]{width:32px;height:24px;border:1px solid var(--border);border-radius:4px;
+  cursor:pointer;background:transparent;padding:0}
+.td-r input[type=color]::-webkit-color-swatch-wrapper{padding:1px}
+.td-r input[type=color]::-webkit-color-swatch{border-radius:2px;border:none}
+.td-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.td-preset{padding:7px 14px;border-radius:var(--radius-sm);font:600 11px/1 inherit;cursor:pointer;
+  border:1px solid var(--border);color:var(--text-2);background:var(--card);min-height:34px;flex:1;text-align:center}
+.td-preset:hover{border-color:var(--cyan);color:var(--text)}
+.td-preset.active{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.08)}
+.td-toggle{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.td-toggle-label{font:600 12px/1 inherit;color:var(--text-2);flex:1}
+.td-switch{position:relative;width:48px;height:26px;border-radius:13px;cursor:pointer;
+  background:var(--border);flex-shrink:0}
+.td-switch.on{background:var(--cyan-dim)}
+.td-switch-thumb{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .15s}
+.td-switch.on .td-switch-thumb{left:24px}
 </style>
 </head>
 <body>
@@ -262,7 +294,7 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
   <button class="sb-btn" id="sb-alarm" title="Alarms">
     <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
   <div class="sb-spacer"></div>
-  <button class="sb-btn" title="Settings">
+  <button class="sb-btn" id="sb-theme" title="Theme Settings" onclick="toggleTheme()">
     <svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg></button>
 </div>
 
@@ -772,6 +804,71 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
   </div>
 </div>
 
+<!-- ═══ THEME DRAWER ═══ -->
+<div class="theme-drawer" id="themeDrawer">
+  <div class="td-head">
+    <h3>Theme Settings</h3>
+    <button class="td-x" onclick="toggleTheme()">&times;</button>
+  </div>
+
+  <div class="td-s">
+    <h4>Mode</h4>
+    <div class="td-presets">
+      <div class="td-preset active" id="pre-dark" onclick="applyPreset('dark')">Dark</div>
+      <div class="td-preset" id="pre-light" onclick="applyPreset('light')">Light</div>
+      <div class="td-preset" id="pre-midnight" onclick="applyPreset('midnight')">Midnight</div>
+      <div class="td-preset" id="pre-warm" onclick="applyPreset('warm')">Warm</div>
+    </div>
+  </div>
+
+  <div class="td-s">
+    <h4>Surfaces</h4>
+    <div class="td-r"><label>Background</label><input type="color" data-var="--bg" value="#1a2030" oninput="sv(this)"></div>
+    <div class="td-r"><label>Panels / Sidebar</label><input type="color" data-var="--surface" value="#242b3a" oninput="sv(this)"></div>
+    <div class="td-r"><label>Cards</label><input type="color" data-var="--card" value="#2e3650" oninput="sv(this)"></div>
+    <div class="td-r"><label>Borders</label><input type="color" data-var="--border" value="#3d4762" oninput="sv(this)"></div>
+  </div>
+
+  <div class="td-s">
+    <h4>Text</h4>
+    <div class="td-r"><label>Primary</label><input type="color" data-var="--text" value="#e8ecf1" oninput="sv(this)"></div>
+    <div class="td-r"><label>Secondary</label><input type="color" data-var="--text-2" value="#9ba3b5" oninput="sv(this)"></div>
+    <div class="td-r"><label>Muted</label><input type="color" data-var="--text-3" value="#6b7489" oninput="sv(this)"></div>
+  </div>
+
+  <div class="td-s">
+    <h4>Accent &amp; Interactive</h4>
+    <div class="td-r"><label>Primary Accent</label><input type="color" data-var="--cyan" value="#22d3ee" oninput="sv(this)"></div>
+    <div class="td-r"><label>Accent Dim</label><input type="color" data-var="--cyan-dim" value="#0e7490" oninput="sv(this)"></div>
+    <div class="td-r"><label>Secondary</label><input type="color" data-var="--purple" value="#a78bfa" oninput="sv(this)"></div>
+    <div class="td-r"><label>Toggle Auto</label><input type="color" data-var="--cyan-dim" value="#0e7490" oninput="sv(this)"></div>
+    <div class="td-r"><label>Toggle Manual</label><input type="color" data-var="--purple-dim" value="#6d28d9" oninput="sv(this)"></div>
+  </div>
+
+  <div class="td-s">
+    <h4>Values &amp; Gauges</h4>
+    <div class="td-r"><label>Temperature</label><input type="color" data-var="--cyan" value="#22d3ee" oninput="sv(this)"></div>
+    <div class="td-r"><label>Output / Amber</label><input type="color" data-var="--amber" value="#f59e0b" oninput="sv(this)"></div>
+    <div class="td-r"><label>Flow / Green</label><input type="color" data-var="--green" value="#22c55e" oninput="sv(this)"></div>
+    <div class="td-r"><label>Blue</label><input type="color" data-var="--blue" value="#3b82f6" oninput="sv(this)"></div>
+  </div>
+
+  <div class="td-s">
+    <h4>Alarms</h4>
+    <div class="td-r"><label>Critical / Red</label><input type="color" data-var="--red" value="#ef4444" oninput="sv(this)"></div>
+    <div class="td-r"><label>High / Orange</label><input type="color" data-var="--orange" value="#f97316" oninput="sv(this)"></div>
+    <div class="td-r"><label>Medium / Amber</label><input type="color" data-var="--amber" value="#f59e0b" oninput="sv(this)"></div>
+    <div class="td-r"><label>OK / Green</label><input type="color" data-var="--green" value="#22c55e" oninput="sv(this)"></div>
+  </div>
+
+  <div class="td-s">
+    <h4>Status Chips</h4>
+    <div class="td-r"><label>OK Background</label><input type="color" data-var="--ok-bg" value="#0a2614" oninput="sv(this)"></div>
+    <div class="td-r"><label>OK Text</label><input type="color" data-var="--ok-text" value="#22c55e" oninput="sv(this)"></div>
+    <div class="td-r"><label>DAT Background</label><input type="color" data-var="--dat-bg" value="#242b3a" oninput="sv(this)"></div>
+  </div>
+</div>
+
 <script>
 function tick(){document.getElementById('clk').textContent=new Date().toLocaleTimeString('en-US',{hour12:false})}
 setInterval(tick,1000);tick();
@@ -809,6 +906,64 @@ function openPopup(){document.getElementById('pidPopup').classList.add('open')}
 function closePopup(){document.getElementById('pidPopup').classList.remove('open')}
 function tgPID(){var e=document.getElementById('pidTg'),m=e.classList.contains('manual');
   e.classList.toggle('manual',!m);e.classList.toggle('auto',m);e.querySelector('.thumb').textContent=m?'A':'M'}
+
+// ═══ THEME ENGINE ═══
+function toggleTheme(){
+  document.getElementById('themeDrawer').classList.toggle('open');
+}
+function sv(el){document.documentElement.style.setProperty(el.dataset.var,el.value)}
+
+var presets={
+  dark:{
+    '--bg':'#1a2030','--surface':'#242b3a','--card':'#2e3650','--card-hover':'#353d58',
+    '--border':'#3d4762','--border-light':'#4a567a',
+    '--text':'#e8ecf1','--text-2':'#9ba3b5','--text-3':'#6b7489',
+    '--cyan':'#22d3ee','--cyan-dim':'#0e7490','--blue':'#3b82f6','--blue-dim':'#1e40af',
+    '--green':'#22c55e','--green-dim':'#15803d','--amber':'#f59e0b','--amber-dim':'#92400e',
+    '--red':'#ef4444','--red-dim':'#991b1b','--purple':'#a78bfa','--purple-dim':'#6d28d9',
+    '--orange':'#f97316'
+  },
+  light:{
+    '--bg':'#e8ecf0','--surface':'#f4f6f8','--card':'#ffffff','--card-hover':'#f0f2f5',
+    '--border':'#c8cdd5','--border-light':'#b0b8c4',
+    '--text':'#1a1f2b','--text-2':'#4a5568','--text-3':'#718096',
+    '--cyan':'#0891b2','--cyan-dim':'#0e7490','--blue':'#2563eb','--blue-dim':'#1e40af',
+    '--green':'#16a34a','--green-dim':'#15803d','--amber':'#d97706','--amber-dim':'#92400e',
+    '--red':'#dc2626','--red-dim':'#991b1b','--purple':'#7c3aed','--purple-dim':'#6d28d9',
+    '--orange':'#ea580c'
+  },
+  midnight:{
+    '--bg':'#0a0e14','--surface':'#12161e','--card':'#1a1f2b','--card-hover':'#222837',
+    '--border':'#252d3d','--border-light':'#2d3548',
+    '--text':'#d4dae4','--text-2':'#8892a6','--text-3':'#5a6478',
+    '--cyan':'#06b6d4','--cyan-dim':'#0e7490','--blue':'#3b82f6','--blue-dim':'#1e40af',
+    '--green':'#10b981','--green-dim':'#15803d','--amber':'#f59e0b','--amber-dim':'#92400e',
+    '--red':'#f43f5e','--red-dim':'#991b1b','--purple':'#8b5cf6','--purple-dim':'#6d28d9',
+    '--orange':'#f97316'
+  },
+  warm:{
+    '--bg':'#1c1612','--surface':'#2a211a','--card':'#352b22','--card-hover':'#3e332a',
+    '--border':'#4a3d32','--border-light':'#5a4b3e',
+    '--text':'#f0e6d8','--text-2':'#b8a898','--text-3':'#8a7a6a',
+    '--cyan':'#2dd4bf','--cyan-dim':'#0d9488','--blue':'#38bdf8','--blue-dim':'#0284c7',
+    '--green':'#4ade80','--green-dim':'#15803d','--amber':'#fbbf24','--amber-dim':'#b45309',
+    '--red':'#f87171','--red-dim':'#991b1b','--purple':'#c084fc','--purple-dim':'#7e22ce',
+    '--orange':'#fb923c'
+  }
+};
+
+function applyPreset(name){
+  var p=presets[name];if(!p)return;
+  var r=document.documentElement;
+  for(var k in p)r.style.setProperty(k,p[k]);
+  // Sync pickers
+  document.querySelectorAll('#themeDrawer input[type=color]').forEach(function(inp){
+    var v=p[inp.dataset.var];if(v)inp.value=v;
+  });
+  // Highlight active preset
+  document.querySelectorAll('.td-preset').forEach(function(b){b.classList.remove('active')});
+  var el=document.getElementById('pre-'+name);if(el)el.classList.add('active');
+}
 </script>
 </body>
 </html>
