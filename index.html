@@ -13,6 +13,14 @@
   --green:#22c55e;--green-dim:#15803d;--amber:#f59e0b;--amber-dim:#92400e;
   --red:#ef4444;--red-dim:#991b1b;--purple:#a78bfa;--purple-dim:#6d28d9;
   --orange:#f97316;
+  --font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --fs-title:14px;--fw-title:700;
+  --fs-label:10px;--fw-label:600;
+  --fs-value:22px;--fw-value:700;
+  --fs-body:12px;--fw-body:400;
+  --fs-table:14px;--fw-table:400;
+  --fs-button:12px;--fw-button:600;
+  --fs-chip:12px;--fw-chip:600;
   --radius:8px;--radius-sm:5px;--radius-lg:12px;
   --sidebar-w:52px;
   color-scheme:dark;
@@ -73,17 +81,17 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
 
 /* ═══ CARDS ═══ */
 .c{background:var(--card);border-radius:var(--radius-lg);border:1px solid var(--border);padding:14px 16px}
-.c-title{font:600 10px/1.3 inherit;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.c-title{font:var(--fw-label) var(--fs-label)/1.3 var(--font-family);color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
 
 /* ═══ CIRCULAR GAUGE ═══ */
 .gauge-card{display:flex;flex-direction:column;align-items:center;flex:1;padding:14px 10px}
 .gauge-ring{position:relative;width:120px;height:120px}
 .gauge-ring svg{width:100%;height:100%}
 .gauge-ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.gauge-ring .val .num{font:700 22px/1 inherit;font-variant-numeric:tabular-nums}
+.gauge-ring .val .num{font:var(--fw-value) var(--fs-value)/1 var(--font-family);font-variant-numeric:tabular-nums}
 .gauge-ring .val .unit{font:400 10px/1.3 inherit;color:var(--text-3)}
-.gauge-label{font:600 11px/1.3 inherit;color:var(--text-2);margin-top:6px;text-align:center}
-.gauge-sub{font:400 10px/1.3 inherit;color:var(--text-3);margin-top:2px}
+.gauge-label{font:var(--fw-label) var(--fs-body)/1.3 var(--font-family);color:var(--text-2);margin-top:6px;text-align:center}
+.gauge-sub{font:var(--fw-body) var(--fs-label)/1.3 var(--font-family);color:var(--text-3);margin-top:2px}
 
 /* ═══ TREND CHART ═══ */
 .trend-card{flex:1;display:flex;flex-direction:column;min-width:0}
@@ -161,7 +169,7 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
 .g-sp{position:absolute;top:-3px;width:2px;height:12px;background:var(--text-2);border-radius:1px;opacity:.6}
 
 /* Buttons */
-.btn{padding:10px 18px;border-radius:var(--radius-sm);font:600 12px/1 inherit;cursor:pointer;border:none;min-height:42px}
+.btn{padding:10px 18px;border-radius:var(--radius-sm);font:var(--fw-button) var(--fs-button)/1 var(--font-family);cursor:pointer;border:none;min-height:42px}
 .btn-p{background:var(--cyan-dim);color:var(--text)}.btn-p:hover{background:var(--cyan);color:var(--bg)}
 .btn-d{background:transparent;border:1px solid var(--border);color:var(--red)}.btn-d:hover{background:var(--red-dim)}
 .btn-s{background:transparent;border:1px solid var(--border);color:var(--text-2)}.btn-s:hover{background:var(--card)}
@@ -177,12 +185,12 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
 .st-ico{width:10px;height:10px;border:2px solid currentColor;border-radius:50%}
 
 /* Permissive table */
-.pt{width:100%;border-collapse:collapse;font-size:14px}
-.pt th{text-align:left;font:600 11px/1.3 inherit;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;
+.pt{width:100%;border-collapse:collapse;font-size:var(--fs-table)}
+.pt th{text-align:left;font:var(--fw-label) var(--fs-label)/1.3 var(--font-family);color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;
   padding:8px 10px;border-bottom:1px solid var(--border)}
 .pt td{padding:10px;border-bottom:1px solid var(--border);vertical-align:middle}
 .pt .cond{color:var(--text-2)}.pt .sc{text-align:right}
-.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:100px;font:600 12px/1.3 inherit}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:100px;font:var(--fw-chip) var(--fs-chip)/1.3 var(--font-family)}
 .chip.ok{background:rgba(34,197,94,.12);color:var(--green)}.chip.dat{background:var(--surface);color:var(--text-3);border:1px solid var(--border)}
 .chip .cd{width:7px;height:7px;border-radius:50%}.chip.ok .cd{background:var(--green)}.chip.dat .cd{background:var(--text-3)}
 
@@ -264,6 +272,25 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
 .td-switch-thumb{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;
   background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .15s}
 .td-switch.on .td-switch-thumb{left:24px}
+/* Range sliders */
+.td-range{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.td-range label{font:400 12px/1.3 inherit;color:var(--text-2);width:90px;flex-shrink:0}
+.td-range input[type=range]{flex:1;height:4px;-webkit-appearance:none;appearance:none;
+  background:var(--border);border-radius:2px;outline:none}
+.td-range input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;
+  border-radius:50%;background:var(--cyan);cursor:pointer;border:2px solid var(--surface)}
+.td-range .range-val{font:600 11px/1 inherit;color:var(--text);width:32px;text-align:right;font-variant-numeric:tabular-nums}
+/* Weight toggles */
+.td-weight{display:flex;gap:4px}
+.td-weight button{padding:5px 12px;border-radius:var(--radius-sm);font:11px/1 inherit;cursor:pointer;
+  border:1px solid var(--border);color:var(--text-3);background:var(--card);min-height:28px}
+.td-weight button.active{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.08)}
+.td-weight button:hover:not(.active){border-color:var(--text-3)}
+/* Font selector */
+.td-font-sel{display:flex;gap:4px;flex-wrap:wrap}
+.td-font-sel button{padding:5px 10px;border-radius:var(--radius-sm);font:11px/1 inherit;cursor:pointer;
+  border:1px solid var(--border);color:var(--text-3);background:var(--card)}
+.td-font-sel button.active{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.08)}
 </style>
 </head>
 <body>
@@ -822,6 +849,90 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
   </div>
 
   <div class="td-s">
+    <h4>Font Family</h4>
+    <div class="td-font-sel" id="fontSel">
+      <button class="active" onclick="setFont(this,'Noto Sans')" style="font-family:'Noto Sans',sans-serif">Noto Sans</button>
+      <button onclick="setFont(this,'Calibri')" style="font-family:Calibri,sans-serif">Calibri</button>
+      <button onclick="setFont(this,'Arial')" style="font-family:Arial,sans-serif">Arial</button>
+      <button onclick="setFont(this,'Segoe UI')" style="font-family:'Segoe UI',sans-serif">Segoe UI</button>
+      <button onclick="setFont(this,'monospace')" style="font-family:monospace">Mono</button>
+    </div>
+  </div>
+
+  <div class="td-s">
+    <h4>Text Sizing</h4>
+    <div class="td-range">
+      <label>Values</label>
+      <input type="range" min="14" max="32" value="22" oninput="setSize('--fs-value',this)">
+      <span class="range-val" id="rv-value">22</span>
+    </div>
+    <div class="td-range">
+      <label>Table Text</label>
+      <input type="range" min="10" max="20" value="14" oninput="setSize('--fs-table',this)">
+      <span class="range-val" id="rv-table">14</span>
+    </div>
+    <div class="td-range">
+      <label>Buttons</label>
+      <input type="range" min="10" max="18" value="12" oninput="setSize('--fs-button',this)">
+      <span class="range-val" id="rv-button">12</span>
+    </div>
+    <div class="td-range">
+      <label>Labels</label>
+      <input type="range" min="8" max="14" value="10" oninput="setSize('--fs-label',this)">
+      <span class="range-val" id="rv-label">10</span>
+    </div>
+    <div class="td-range">
+      <label>Body</label>
+      <input type="range" min="10" max="18" value="12" oninput="setSize('--fs-body',this)">
+      <span class="range-val" id="rv-body">12</span>
+    </div>
+    <div class="td-range">
+      <label>Status Chips</label>
+      <input type="range" min="9" max="16" value="12" oninput="setSize('--fs-chip',this)">
+      <span class="range-val" id="rv-chip">12</span>
+    </div>
+  </div>
+
+  <div class="td-s">
+    <h4>Text Weight</h4>
+    <div class="td-r"><label>Values</label>
+      <div class="td-weight" data-var="--fw-value">
+        <button onclick="setWeight(this,400)">Regular</button>
+        <button onclick="setWeight(this,600)">Semi</button>
+        <button class="active" onclick="setWeight(this,700)">Bold</button>
+      </div>
+    </div>
+    <div class="td-r"><label>Buttons</label>
+      <div class="td-weight" data-var="--fw-button">
+        <button onclick="setWeight(this,400)">Regular</button>
+        <button class="active" onclick="setWeight(this,600)">Semi</button>
+        <button onclick="setWeight(this,700)">Bold</button>
+      </div>
+    </div>
+    <div class="td-r"><label>Labels</label>
+      <div class="td-weight" data-var="--fw-label">
+        <button onclick="setWeight(this,400)">Regular</button>
+        <button class="active" onclick="setWeight(this,600)">Semi</button>
+        <button onclick="setWeight(this,700)">Bold</button>
+      </div>
+    </div>
+    <div class="td-r"><label>Table</label>
+      <div class="td-weight" data-var="--fw-table">
+        <button class="active" onclick="setWeight(this,400)">Regular</button>
+        <button onclick="setWeight(this,600)">Semi</button>
+        <button onclick="setWeight(this,700)">Bold</button>
+      </div>
+    </div>
+    <div class="td-r"><label>Chips</label>
+      <div class="td-weight" data-var="--fw-chip">
+        <button onclick="setWeight(this,400)">Regular</button>
+        <button class="active" onclick="setWeight(this,600)">Semi</button>
+        <button onclick="setWeight(this,700)">Bold</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="td-s">
     <h4>Surfaces</h4>
     <div class="td-r"><label>Background</label><input type="color" data-var="--bg" value="#1a2030" oninput="sv(this)"></div>
     <div class="td-r"><label>Panels / Sidebar</label><input type="color" data-var="--surface" value="#242b3a" oninput="sv(this)"></div>
@@ -912,6 +1023,26 @@ function toggleTheme(){
   document.getElementById('themeDrawer').classList.toggle('open');
 }
 function sv(el){document.documentElement.style.setProperty(el.dataset.var,el.value)}
+
+// Typography
+function setFont(btn,family){
+  document.documentElement.style.setProperty('--font-family',family+',sans-serif');
+  document.querySelectorAll('#fontSel button').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+}
+function setSize(varName,inp){
+  document.documentElement.style.setProperty(varName,inp.value+'px');
+  var key=varName.replace('--fs-','');
+  var lbl=document.getElementById('rv-'+key);
+  if(lbl)lbl.textContent=inp.value;
+}
+function setWeight(btn,w){
+  var group=btn.parentElement;
+  var varName=group.dataset.var;
+  document.documentElement.style.setProperty(varName,w);
+  group.querySelectorAll('button').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+}
 
 var presets={
   dark:{
