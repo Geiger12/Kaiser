@@ -428,29 +428,178 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
       <div class="c" style="flex:1;display:flex;flex-direction:column">
         <div class="c-title">#3 Melter Area</div>
         <div class="map-box" style="flex:1">
-          <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
-            <rect x="0" y="0" width="500" height="300" fill="var(--surface)"/>
+          <svg viewBox="0 0 720 480" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+            <defs>
+              <!-- Valve symbol (bowtie) -->
+              <g id="valve"><polygon points="-7,-6 7,0 -7,6" fill="var(--text-3)" stroke="var(--border-light)" stroke-width=".5"/><polygon points="7,-6 -7,0 7,6" fill="var(--text-3)" stroke="var(--border-light)" stroke-width=".5"/></g>
+              <!-- Motor valve -->
+              <g id="mvalve"><use href="#valve"/><rect x="-5" y="-14" width="10" height="10" rx="1" fill="var(--card)" stroke="var(--border-light)" stroke-width=".8"/><text x="0" y="-6" text-anchor="middle" font-size="6" font-weight="700" fill="var(--text-2)">M</text></g>
+              <!-- Switch symbol -->
+              <g id="sw"><line x1="-4" y1="0" x2="4" y2="0" stroke="var(--text-3)" stroke-width="1.2"/><circle cx="-5" cy="0" r="2" fill="none" stroke="var(--text-3)" stroke-width=".8"/><circle cx="5" cy="0" r="2" fill="none" stroke="var(--text-3)" stroke-width=".8"/><line x1="-4" y1="-6" x2="4" y2="-2" stroke="var(--text-3)" stroke-width=".8"/></g>
+              <!-- Flame sensor -->
+              <g id="flame"><path d="M-3,4 Q0,-6 3,4" fill="none" stroke="var(--amber)" stroke-width="1.2"/><line x1="0" y1="4" x2="0" y2="8" stroke="var(--amber)" stroke-width=".8"/></g>
+              <!-- Blower circle -->
+              <g id="blower"><circle r="14" fill="var(--card)" stroke="var(--border-light)" stroke-width="1.5"/><path d="M-8,0 A8,8 0 0,1 8,0" fill="none" stroke="var(--text-2)" stroke-width="1.2"/></g>
+            </defs>
+            <rect x="0" y="0" width="720" height="480" fill="var(--surface)"/>
+
+            <!-- ═══ #3 MELTER ═══ -->
             <g class="eq-click" onclick="goTo('l3')">
-              <circle cx="120" cy="80" r="50" fill="var(--card)" stroke="var(--cyan)" stroke-width="2"/>
-              <text x="120" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">#3 MELTER</text>
-              <text x="120" y="92" text-anchor="middle" font-size="9" fill="var(--cyan)">1842 &deg;F</text>
+              <circle cx="190" cy="120" r="80" fill="var(--card)" stroke="var(--cyan)" stroke-width="2"/>
+              <!-- Inner ring (dome) -->
+              <circle cx="190" cy="120" r="68" fill="none" stroke="var(--border-light)" stroke-width="1" stroke-dasharray="3,2"/>
+              <text x="190" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">#3 MELTER</text>
+              <text x="190" y="130" text-anchor="middle" font-size="11" fill="var(--cyan)">1842 &deg;F</text>
             </g>
-            <rect x="45" y="20" width="28" height="12" rx="2" fill="var(--amber)" opacity=".7"/><text x="59" y="30" text-anchor="middle" font-size="7" fill="var(--bg)">CALP</text>
-            <line x1="120" y1="130" x2="120" y2="155" stroke="var(--text-3)" stroke-width="2"/>
-            <line x1="100" y1="155" x2="200" y2="155" stroke="var(--text-3)" stroke-width="2"/>
-            <rect x="50" y="145" width="50" height="22" rx="3" fill="var(--card)" stroke="var(--border)"/><text x="75" y="160" text-anchor="middle" font-size="8" fill="var(--text-2)">STACK</text>
-            <circle cx="210" cy="155" r="12" fill="var(--card)" stroke="var(--border)"/><text x="210" y="159" text-anchor="middle" font-size="7" fill="var(--text-2)">BLR</text>
-            <rect x="50" y="185" width="140" height="22" rx="3" fill="var(--card)" stroke="var(--border)"/>
-            <text x="80" y="200" font-size="8" fill="var(--text-2)">LGPS</text><text x="170" y="200" font-size="8" fill="var(--text-2)">HGPS</text>
+
+            <!-- Burner #1 (top-left of melter) -->
+            <line x1="118" y1="62" x2="90" y2="38" stroke="var(--text-3)" stroke-width="2"/>
+            <rect x="60" y="24" width="44" height="28" rx="3" fill="var(--card)" stroke="var(--border-light)" stroke-width="1"/>
+            <text x="82" y="35" text-anchor="middle" font-size="6" fill="var(--text-3)">BURNER #1</text>
+            <text x="82" y="46" text-anchor="middle" font-size="7" font-weight="600" fill="var(--text-2)">Combustion</text>
+            <g transform="translate(56,30)"><use href="#flame"/></g>
+            <text x="42" y="34" text-anchor="end" font-size="6" fill="var(--amber)">Flame Sensor</text>
+            <!-- Purge verification -->
+            <g transform="translate(72,60)"><use href="#sw"/></g>
+            <text x="72" y="72" text-anchor="middle" font-size="5.5" fill="var(--text-3)">Purge Verif.</text>
+            <!-- Low/Hi fire limit -->
+            <text x="22" y="92" font-size="5.5" fill="var(--text-3)">Low Fire Limit</text>
+            <text x="22" y="100" font-size="5.5" fill="var(--text-3)">Hi Fire Limit</text>
+
+            <!-- Burner #2 (right of melter) -->
+            <line x1="262" y1="150" x2="300" y2="165" stroke="var(--text-3)" stroke-width="2"/>
+            <rect x="296" y="150" width="44" height="28" rx="3" fill="var(--card)" stroke="var(--border-light)" stroke-width="1"/>
+            <text x="318" y="161" text-anchor="middle" font-size="6" fill="var(--text-3)">BURNER #2</text>
+            <text x="318" y="172" text-anchor="middle" font-size="7" font-weight="600" fill="var(--text-2)">Combustion</text>
+            <g transform="translate(344,160)"><use href="#flame"/></g>
+            <text x="358" y="164" font-size="6" fill="var(--amber)">Flame Sensor</text>
+            <g transform="translate(310,186)"><use href="#sw"/></g>
+            <text x="310" y="198" text-anchor="middle" font-size="5.5" fill="var(--text-3)">Purge Verif.</text>
+
+            <!-- Dome Closed Proximity -->
+            <text x="288" y="210" font-size="5.5" fill="var(--text-3)">Dome Closed</text>
+            <text x="288" y="218" font-size="5.5" fill="var(--text-3)">Proximity Sw</text>
+
+            <!-- Stack below melter -->
+            <line x1="190" y1="200" x2="190" y2="232" stroke="var(--text-2)" stroke-width="3"/>
+            <rect x="158" y="230" width="64" height="24" rx="3" fill="var(--card)" stroke="var(--border-light)" stroke-width="1.5"/>
+            <text x="190" y="246" text-anchor="middle" font-size="9" font-weight="600" fill="var(--text-2)">STACK</text>
+            <!-- Damper -->
+            <line x1="148" y1="242" x2="136" y2="250" stroke="var(--text-3)" stroke-width="1.5"/>
+            <text x="108" y="258" text-anchor="middle" font-size="5.5" fill="var(--text-3)">Damper Retracted</text>
+            <text x="108" y="266" text-anchor="middle" font-size="5.5" fill="var(--text-3)">Limit Switch</text>
+
+            <!-- ═══ MELTER GAS TRAIN ═══ -->
+            <line x1="190" y1="254" x2="190" y2="280" stroke="var(--text-3)" stroke-width="2"/>
+            <!-- Main gas header line -->
+            <line x1="80" y1="300" x2="310" y2="300" stroke="var(--text-2)" stroke-width="2.5"/>
+            <line x1="190" y1="280" x2="190" y2="300" stroke="var(--text-3)" stroke-width="2"/>
+
+            <!-- LGPS (left) -->
+            <g transform="translate(100,284)"><use href="#sw"/></g>
+            <text x="100" y="278" text-anchor="middle" font-size="6" font-weight="600" fill="var(--text-2)">LGPS</text>
+
+            <!-- Upstream SSOV -->
+            <g transform="translate(150,300)"><use href="#mvalve"/></g>
+
+            <!-- Downstream SSOV -->
+            <g transform="translate(230,300)"><use href="#mvalve"/></g>
+
+            <!-- HGPS (right) -->
+            <g transform="translate(290,284)"><use href="#sw"/></g>
+            <text x="290" y="278" text-anchor="middle" font-size="6" font-weight="600" fill="var(--text-2)">HGPS</text>
+
+            <!-- Combustion Air Blower -->
+            <line x1="310" y1="300" x2="370" y2="300" stroke="var(--text-3)" stroke-width="2"/>
+            <g transform="translate(390,300)"><use href="#blower"/></g>
+            <text x="390" y="324" text-anchor="middle" font-size="6" font-weight="600" fill="var(--text-2)">Comb. Air</text>
+            <!-- Pressure switch on blower -->
+            <g transform="translate(410,284)"><use href="#sw"/></g>
+            <text x="430" y="278" font-size="5.5" fill="var(--text-3)">Press. Sw</text>
+
+            <!-- BMS Signals (melter) -->
+            <rect x="380" y="230" width="70" height="46" rx="3" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+            <text x="415" y="242" text-anchor="middle" font-size="6" font-weight="600" fill="var(--text-3)">BMS SIGNALS</text>
+            <circle cx="392" cy="252" r="3" fill="none" stroke="var(--green)" stroke-width="1"/><text x="400" y="255" font-size="5.5" fill="var(--text-2)">Bnr 1 Flame</text>
+            <circle cx="392" cy="262" r="3" fill="none" stroke="var(--green)" stroke-width="1"/><text x="400" y="265" font-size="5.5" fill="var(--text-2)">Bnr 2 Flame</text>
+            <circle cx="392" cy="272" r="3" fill="none" stroke="var(--red)" stroke-width="1"/><text x="400" y="275" font-size="5.5" fill="var(--text-2)">Over Temp</text>
+
+            <!-- ═══ #3 HOLDER ═══ -->
             <g class="eq-click" onclick="goTo('l3')">
-              <rect x="50" y="220" width="120" height="70" rx="4" fill="var(--card)" stroke="var(--purple)" stroke-width="2"/>
-              <text x="110" y="255" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">#3 HOLDER</text>
-              <text x="110" y="272" text-anchor="middle" font-size="9" fill="var(--purple)">1726 &deg;F</text>
+              <rect x="490" y="80" width="130" height="200" rx="6" fill="var(--card)" stroke="var(--purple)" stroke-width="2"/>
+              <text x="555" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">#3 HOLDER</text>
+              <text x="555" y="188" text-anchor="middle" font-size="11" fill="var(--purple)">1726 &deg;F</text>
             </g>
-            <rect x="270" y="220" width="80" height="50" rx="3" fill="var(--card)" stroke="var(--border)"/>
-            <text x="310" y="245" text-anchor="middle" font-size="9" fill="var(--text-2)">CASTING</text><text x="310" y="258" text-anchor="middle" font-size="7" fill="var(--text-3)">Injectors</text>
-            <line x1="170" y1="260" x2="270" y2="250" stroke="var(--text-3)" stroke-width="1.5"/>
-            <text x="120" y="140" text-anchor="middle" font-size="8" font-style="italic" fill="var(--cyan)">Click to control</text>
+
+            <!-- North Burner (top-left of holder) -->
+            <line x1="490" y1="120" x2="468" y2="110" stroke="var(--text-3)" stroke-width="2"/>
+            <g transform="translate(460,110)"><use href="#flame"/></g>
+            <text x="440" y="108" text-anchor="end" font-size="6" fill="var(--text-3)">North Burner</text>
+            <text x="440" y="116" text-anchor="end" font-size="5.5" fill="var(--amber)">Flame Sensor</text>
+            <g transform="translate(478,130)"><use href="#sw"/></g>
+            <text x="478" y="142" text-anchor="middle" font-size="5.5" fill="var(--text-3)">Purge Verif.</text>
+
+            <!-- South Burner (bottom-left of holder) -->
+            <line x1="490" y1="240" x2="468" y2="250" stroke="var(--text-3)" stroke-width="2"/>
+            <g transform="translate(460,250)"><use href="#flame"/></g>
+            <text x="440" y="248" text-anchor="end" font-size="6" fill="var(--text-3)">South Burner</text>
+            <text x="440" y="256" text-anchor="end" font-size="5.5" fill="var(--amber)">Flame Sensor</text>
+            <g transform="translate(478,232)"><use href="#sw"/></g>
+            <text x="478" y="226" text-anchor="middle" font-size="5.5" fill="var(--text-3)">Purge Verif.</text>
+
+            <!-- Center motor valve feeding holder -->
+            <line x1="490" y1="180" x2="468" y2="180" stroke="var(--text-3)" stroke-width="2.5"/>
+            <g transform="translate(460,180)"><use href="#mvalve"/></g>
+            <line x1="452" y1="180" x2="430" y2="180" stroke="var(--text-3)" stroke-width="2"/>
+
+            <!-- ═══ HOLDER GAS TRAIN ═══ -->
+            <line x1="555" y1="80" x2="555" y2="50" stroke="var(--text-3)" stroke-width="2"/>
+            <!-- Gas header line -->
+            <line x1="470" y1="40" x2="680" y2="40" stroke="var(--text-2)" stroke-width="2.5"/>
+            <line x1="555" y1="50" x2="555" y2="40" stroke="var(--text-3)" stroke-width="2"/>
+
+            <!-- Upstream SSOV (left) -->
+            <g transform="translate(510,40)"><use href="#mvalve"/></g>
+            <text x="510" y="20" text-anchor="middle" font-size="5.5" fill="var(--text-3)">Upstream SSOV</text>
+
+            <!-- Downstream SSOV (right) -->
+            <g transform="translate(600,40)"><use href="#mvalve"/></g>
+            <text x="600" y="20" text-anchor="middle" font-size="5.5" fill="var(--text-3)">Downstream SSOV</text>
+
+            <!-- LGPS -->
+            <g transform="translate(480,56)"><use href="#sw"/></g>
+            <text x="480" y="68" text-anchor="middle" font-size="5.5" font-weight="600" fill="var(--text-2)">LGPS</text>
+
+            <!-- HGPS -->
+            <g transform="translate(660,56)"><use href="#sw"/></g>
+            <text x="660" y="68" text-anchor="middle" font-size="5.5" font-weight="600" fill="var(--text-2)">HGPS</text>
+
+            <!-- Holder Comb Air switches -->
+            <text x="440" y="176" text-anchor="end" font-size="5.5" fill="var(--text-3)">Comb. Air Low Press.</text>
+            <text x="440" y="186" text-anchor="end" font-size="5.5" fill="var(--text-3)">Hi Fire Limit Sw</text>
+
+            <!-- BMS Signals (holder) -->
+            <rect x="635" y="160" width="70" height="46" rx="3" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+            <text x="670" y="172" text-anchor="middle" font-size="6" font-weight="600" fill="var(--text-3)">BMS SIGNALS</text>
+            <circle cx="647" cy="182" r="3" fill="none" stroke="var(--green)" stroke-width="1"/><text x="655" y="185" font-size="5.5" fill="var(--text-2)">Bnr 1 Flame</text>
+            <circle cx="647" cy="192" r="3" fill="none" stroke="var(--green)" stroke-width="1"/><text x="655" y="195" font-size="5.5" fill="var(--text-2)">Bnr 2 Flame</text>
+            <circle cx="647" cy="202" r="3" fill="none" stroke="var(--red)" stroke-width="1"/><text x="655" y="205" font-size="5.5" fill="var(--text-2)">Over Temp</text>
+
+            <!-- Connection line melter to holder area -->
+            <line x1="270" y1="120" x2="490" y2="180" stroke="var(--border-light)" stroke-width="1" stroke-dasharray="6,4"/>
+
+            <!-- Click hint -->
+            <text x="190" y="148" text-anchor="middle" font-size="7" font-style="italic" fill="var(--cyan)">Click to control</text>
+            <text x="555" y="206" text-anchor="middle" font-size="7" font-style="italic" fill="var(--cyan)">Click to control</text>
+
+            <!-- Legend -->
+            <g transform="translate(20,440)">
+              <text x="0" y="0" font-size="6" font-weight="600" fill="var(--text-3)">LEGEND</text>
+              <g transform="translate(0,10)"><use href="#mvalve" transform="scale(.8)"/></g><text x="16" y="14" font-size="5.5" fill="var(--text-3)">Motor Valve</text>
+              <g transform="translate(70,12)"><use href="#sw" transform="scale(.8)"/></g><text x="86" y="14" font-size="5.5" fill="var(--text-3)">Switch</text>
+              <g transform="translate(130,10)"><use href="#flame" transform="scale(.8)"/></g><text x="142" y="14" font-size="5.5" fill="var(--text-3)">Flame Sensor</text>
+              <g transform="translate(210,12)"><use href="#blower" transform="scale(.6)"/></g><text x="226" y="14" font-size="5.5" fill="var(--text-3)">Blower</text>
+            </g>
           </svg>
         </div>
       </div>
