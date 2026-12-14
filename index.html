@@ -13,14 +13,6 @@
   --green:#22c55e;--green-dim:#15803d;--amber:#f59e0b;--amber-dim:#92400e;
   --red:#ef4444;--red-dim:#991b1b;--purple:#a78bfa;--purple-dim:#6d28d9;
   --orange:#f97316;
-  --font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  --fs-title:14px;--fw-title:700;
-  --fs-label:10px;--fw-label:600;
-  --fs-value:22px;--fw-value:700;
-  --fs-body:12px;--fw-body:400;
-  --fs-table:14px;--fw-table:400;
-  --fs-button:12px;--fw-button:600;
-  --fs-chip:12px;--fw-chip:600;
   --radius:8px;--radius-sm:5px;--radius-lg:12px;
   --sidebar-w:52px;
   color-scheme:dark;
@@ -81,17 +73,17 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
 
 /* ═══ CARDS ═══ */
 .c{background:var(--card);border-radius:var(--radius-lg);border:1px solid var(--border);padding:14px 16px}
-.c-title{font:var(--fw-label) var(--fs-label)/1.3 var(--font-family);color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.c-title{font:600 10px/1.3 inherit;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
 
 /* ═══ CIRCULAR GAUGE ═══ */
 .gauge-card{display:flex;flex-direction:column;align-items:center;flex:1;padding:14px 10px}
 .gauge-ring{position:relative;width:120px;height:120px}
 .gauge-ring svg{width:100%;height:100%}
 .gauge-ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.gauge-ring .val .num{font:var(--fw-value) var(--fs-value)/1 var(--font-family);font-variant-numeric:tabular-nums}
+.gauge-ring .val .num{font:700 22px/1 inherit;font-variant-numeric:tabular-nums}
 .gauge-ring .val .unit{font:400 10px/1.3 inherit;color:var(--text-3)}
-.gauge-label{font:var(--fw-label) var(--fs-body)/1.3 var(--font-family);color:var(--text-2);margin-top:6px;text-align:center}
-.gauge-sub{font:var(--fw-body) var(--fs-label)/1.3 var(--font-family);color:var(--text-3);margin-top:2px}
+.gauge-label{font:600 11px/1.3 inherit;color:var(--text-2);margin-top:6px;text-align:center}
+.gauge-sub{font:400 10px/1.3 inherit;color:var(--text-3);margin-top:2px}
 
 /* ═══ TREND CHART ═══ */
 .trend-card{flex:1;display:flex;flex-direction:column;min-width:0}
@@ -122,13 +114,6 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
 /* ═══ CONTROLS (L3) ═══ */
 .ctrl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px}
 .ctrl-col{display:flex;flex-direction:column;gap:8px}
-/* Control column — stands out */
-.ctrl-col.primary .c{border-left:3px solid var(--cyan);background:var(--card);border-color:var(--border-light);border-left-color:var(--cyan)}
-.ctrl-col.primary .c-title{color:var(--cyan)}
-/* Reference column — subdued */
-.ctrl-col.ref .c{background:var(--surface);border-color:var(--border);opacity:.85}
-.ctrl-col.ref .c:hover{opacity:1}
-.ctrl-col.ref .c-title{color:var(--text-3)}
 
 /* Toggle */
 .tg-group{display:inline-flex;align-items:center;gap:8px}
@@ -169,7 +154,7 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
 .g-sp{position:absolute;top:-3px;width:2px;height:12px;background:var(--text-2);border-radius:1px;opacity:.6}
 
 /* Buttons */
-.btn{padding:10px 18px;border-radius:var(--radius-sm);font:var(--fw-button) var(--fs-button)/1 var(--font-family);cursor:pointer;border:none;min-height:42px}
+.btn{padding:10px 18px;border-radius:var(--radius-sm);font:600 12px/1 inherit;cursor:pointer;border:none;min-height:42px}
 .btn-p{background:var(--cyan-dim);color:var(--text)}.btn-p:hover{background:var(--cyan);color:var(--bg)}
 .btn-d{background:transparent;border:1px solid var(--border);color:var(--red)}.btn-d:hover{background:var(--red-dim)}
 .btn-s{background:transparent;border:1px solid var(--border);color:var(--text-2)}.btn-s:hover{background:var(--card)}
@@ -185,12 +170,12 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
 .st-ico{width:10px;height:10px;border:2px solid currentColor;border-radius:50%}
 
 /* Permissive table */
-.pt{width:100%;border-collapse:collapse;font-size:var(--fs-table)}
-.pt th{text-align:left;font:var(--fw-label) var(--fs-label)/1.3 var(--font-family);color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;
+.pt{width:100%;border-collapse:collapse;font-size:14px}
+.pt th{text-align:left;font:600 11px/1.3 inherit;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;
   padding:8px 10px;border-bottom:1px solid var(--border)}
 .pt td{padding:10px;border-bottom:1px solid var(--border);vertical-align:middle}
 .pt .cond{color:var(--text-2)}.pt .sc{text-align:right}
-.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:100px;font:var(--fw-chip) var(--fs-chip)/1.3 var(--font-family)}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:100px;font:600 12px/1.3 inherit}
 .chip.ok{background:rgba(34,197,94,.12);color:var(--green)}.chip.dat{background:var(--surface);color:var(--text-3);border:1px solid var(--border)}
 .chip .cd{width:7px;height:7px;border-radius:50%}.chip.ok .cd{background:var(--green)}.chip.dat .cd{background:var(--text-3)}
 
@@ -240,57 +225,6 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
 .lower-bar .tm{color:var(--text-3);font:10px/1 inherit;margin-left:auto}
 .lower-bar .abtn{padding:4px 10px;border-radius:var(--radius-sm);font:600 10px/1 inherit;
   background:var(--cyan-dim);color:var(--text);border:none;cursor:pointer;margin-left:auto}
-
-/* ═══ THEME DRAWER ═══ */
-.theme-drawer{position:fixed;right:0;top:0;bottom:0;width:290px;background:var(--surface);
-  border-left:1px solid var(--border);z-index:20;display:flex;flex-direction:column;
-  transform:translateX(100%);overflow-y:auto;transition:transform .2s}
-.theme-drawer.open{transform:translateX(0)}
-.td-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;
-  border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);z-index:1}
-.td-head h3{font:600 14px/1.2 inherit;color:var(--text)}
-.td-x{background:none;border:none;color:var(--text-3);font-size:20px;cursor:pointer;padding:4px 8px}
-.td-x:hover{color:var(--text)}
-.td-s{padding:12px 16px;border-bottom:1px solid var(--border)}
-.td-s h4{font:600 9px/1.3 inherit;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
-.td-r{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.td-r label{font:400 12px/1.3 inherit;color:var(--text-2)}
-.td-r input[type=color]{width:32px;height:24px;border:1px solid var(--border);border-radius:4px;
-  cursor:pointer;background:transparent;padding:0}
-.td-r input[type=color]::-webkit-color-swatch-wrapper{padding:1px}
-.td-r input[type=color]::-webkit-color-swatch{border-radius:2px;border:none}
-.td-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-.td-preset{padding:7px 14px;border-radius:var(--radius-sm);font:600 11px/1 inherit;cursor:pointer;
-  border:1px solid var(--border);color:var(--text-2);background:var(--card);min-height:34px;flex:1;text-align:center}
-.td-preset:hover{border-color:var(--cyan);color:var(--text)}
-.td-preset.active{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.08)}
-.td-toggle{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.td-toggle-label{font:600 12px/1 inherit;color:var(--text-2);flex:1}
-.td-switch{position:relative;width:48px;height:26px;border-radius:13px;cursor:pointer;
-  background:var(--border);flex-shrink:0}
-.td-switch.on{background:var(--cyan-dim)}
-.td-switch-thumb{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;
-  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .15s}
-.td-switch.on .td-switch-thumb{left:24px}
-/* Range sliders */
-.td-range{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.td-range label{font:400 12px/1.3 inherit;color:var(--text-2);width:90px;flex-shrink:0}
-.td-range input[type=range]{flex:1;height:4px;-webkit-appearance:none;appearance:none;
-  background:var(--border);border-radius:2px;outline:none}
-.td-range input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;
-  border-radius:50%;background:var(--cyan);cursor:pointer;border:2px solid var(--surface)}
-.td-range .range-val{font:600 11px/1 inherit;color:var(--text);width:32px;text-align:right;font-variant-numeric:tabular-nums}
-/* Weight toggles */
-.td-weight{display:flex;gap:4px}
-.td-weight button{padding:5px 12px;border-radius:var(--radius-sm);font:11px/1 inherit;cursor:pointer;
-  border:1px solid var(--border);color:var(--text-3);background:var(--card);min-height:28px}
-.td-weight button.active{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.08)}
-.td-weight button:hover:not(.active){border-color:var(--text-3)}
-/* Font selector */
-.td-font-sel{display:flex;gap:4px;flex-wrap:wrap}
-.td-font-sel button{padding:5px 10px;border-radius:var(--radius-sm);font:11px/1 inherit;cursor:pointer;
-  border:1px solid var(--border);color:var(--text-3);background:var(--card)}
-.td-font-sel button.active{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.08)}
 </style>
 </head>
 <body>
@@ -321,7 +255,7 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
   <button class="sb-btn" id="sb-alarm" title="Alarms">
     <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
   <div class="sb-spacer"></div>
-  <button class="sb-btn" id="sb-theme" title="Theme Settings" onclick="toggleTheme()">
+  <button class="sb-btn" title="Settings">
     <svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg></button>
 </div>
 
@@ -487,142 +421,31 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
       <div class="c" style="flex:1;display:flex;flex-direction:column">
         <div class="c-title">#3 Melter Area</div>
         <div class="map-box" style="flex:1">
-          <svg viewBox="0 0 620 680" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
-            <defs>
-              <g id="valve"><polygon points="-7,-6 7,0 -7,6" fill="var(--text-3)" stroke="var(--border-light)" stroke-width=".5"/><polygon points="7,-6 -7,0 7,6" fill="var(--text-3)" stroke="var(--border-light)" stroke-width=".5"/></g>
-              <g id="mvalve"><use href="#valve"/><rect x="-5" y="-14" width="10" height="10" rx="1" fill="var(--card)" stroke="var(--border-light)" stroke-width=".8"/><text x="0" y="-6" text-anchor="middle" font-size="6" font-weight="700" fill="var(--text-2)">M</text></g>
-              <g id="sw"><line x1="-4" y1="0" x2="4" y2="0" stroke="var(--text-3)" stroke-width="1.2"/><circle cx="-5" cy="0" r="2" fill="none" stroke="var(--text-3)" stroke-width=".8"/><circle cx="5" cy="0" r="2" fill="none" stroke="var(--text-3)" stroke-width=".8"/><line x1="-4" y1="-6" x2="4" y2="-2" stroke="var(--text-3)" stroke-width=".8"/></g>
-              <g id="flame"><path d="M-3,4 Q0,-6 3,4" fill="none" stroke="var(--amber)" stroke-width="1.2"/><line x1="0" y1="4" x2="0" y2="8" stroke="var(--amber)" stroke-width=".8"/></g>
-              <g id="blower"><circle r="14" fill="var(--card)" stroke="var(--border-light)" stroke-width="1.5"/><path d="M-8,0 A8,8 0 0,1 8,0" fill="none" stroke="var(--text-2)" stroke-width="1.2"/></g>
-            </defs>
-            <rect x="0" y="0" width="620" height="680" fill="var(--surface)"/>
-
-            <!-- #3 MELTER (top, centered) -->
+          <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+            <rect x="0" y="0" width="500" height="300" fill="var(--surface)"/>
             <g class="eq-click" onclick="goTo('l3')">
-              <circle cx="240" cy="95" r="72" fill="var(--card)" stroke="var(--cyan)" stroke-width="2"/>
-              <circle cx="240" cy="95" r="62" fill="none" stroke="var(--border-light)" stroke-width="1" stroke-dasharray="3,2"/>
-              <text x="240" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">#3 MELTER</text>
-              <text x="240" y="106" text-anchor="middle" font-size="11" fill="var(--cyan)">1842 &deg;F</text>
-              <text x="240" y="122" text-anchor="middle" font-size="7" font-style="italic" fill="var(--cyan)">Click to control</text>
+              <circle cx="120" cy="80" r="50" fill="var(--card)" stroke="var(--cyan)" stroke-width="2"/>
+              <text x="120" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">#3 MELTER</text>
+              <text x="120" y="92" text-anchor="middle" font-size="9" fill="var(--cyan)">1842 &deg;F</text>
             </g>
-
-            <!-- Burner #1 (top-left) -->
-            <line x1="176" y1="45" x2="130" y2="22" stroke="var(--text-3)" stroke-width="2"/>
-            <rect x="78" y="8" width="54" height="28" rx="3" fill="var(--card)" stroke="var(--border-light)" stroke-width="1"/>
-            <text x="105" y="20" text-anchor="middle" font-size="7" fill="var(--text-3)">BURNER #1</text>
-            <text x="105" y="31" text-anchor="middle" font-size="7" font-weight="600" fill="var(--text-2)">Combustion</text>
-            <g transform="translate(72,16)"><use href="#flame"/></g>
-            <text x="56" y="20" text-anchor="end" font-size="6" fill="var(--amber)">Flame Sensor</text>
-            <g transform="translate(96,44)"><use href="#sw"/></g>
-            <text x="96" y="56" text-anchor="middle" font-size="5.5" fill="var(--text-3)">Purge Verif.</text>
-            <text x="30" y="72" font-size="5.5" fill="var(--text-3)">Low Fire Limit</text>
-            <text x="30" y="80" font-size="5.5" fill="var(--text-3)">Hi Fire Limit</text>
-
-            <!-- Burner #2 (right) -->
-            <line x1="306" y1="125" x2="360" y2="140" stroke="var(--text-3)" stroke-width="2"/>
-            <rect x="356" y="126" width="54" height="28" rx="3" fill="var(--card)" stroke="var(--border-light)" stroke-width="1"/>
-            <text x="383" y="138" text-anchor="middle" font-size="7" fill="var(--text-3)">BURNER #2</text>
-            <text x="383" y="149" text-anchor="middle" font-size="7" font-weight="600" fill="var(--text-2)">Combustion</text>
-            <g transform="translate(414,134)"><use href="#flame"/></g>
-            <text x="430" y="138" font-size="6" fill="var(--amber)">Flame Sensor</text>
-            <g transform="translate(380,162)"><use href="#sw"/></g>
-            <text x="380" y="174" text-anchor="middle" font-size="5.5" fill="var(--text-3)">Purge Verif.</text>
-            <text x="356" y="188" font-size="5.5" fill="var(--text-3)">Dome Closed Prox. Sw</text>
-
-            <!-- BMS Signals (melter) -->
-            <rect x="470" y="50" width="80" height="52" rx="3" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
-            <text x="510" y="64" text-anchor="middle" font-size="7" font-weight="600" fill="var(--text-3)">MELTER BMS</text>
-            <circle cx="484" cy="76" r="3" fill="none" stroke="var(--green)" stroke-width="1"/><text x="492" y="79" font-size="6" fill="var(--text-2)">Bnr 1 Flame</text>
-            <circle cx="484" cy="88" r="3" fill="none" stroke="var(--green)" stroke-width="1"/><text x="492" y="91" font-size="6" fill="var(--text-2)">Bnr 2 Flame</text>
-            <circle cx="484" cy="98" r="3" fill="none" stroke="var(--red)" stroke-width="1"/><text x="492" y="101" font-size="6" fill="var(--text-2)">Over Temp</text>
-
-            <!-- Stack -->
-            <line x1="240" y1="167" x2="240" y2="200" stroke="var(--text-2)" stroke-width="3"/>
-            <rect x="208" y="198" width="64" height="24" rx="3" fill="var(--card)" stroke="var(--border-light)" stroke-width="1.5"/>
-            <text x="240" y="214" text-anchor="middle" font-size="9" font-weight="600" fill="var(--text-2)">STACK</text>
-            <line x1="198" y1="210" x2="180" y2="220" stroke="var(--text-3)" stroke-width="1.5"/>
-            <text x="150" y="230" text-anchor="middle" font-size="5.5" fill="var(--text-3)">Damper Retracted</text>
-            <text x="150" y="238" text-anchor="middle" font-size="5.5" fill="var(--text-3)">Limit Switch</text>
-
-            <!-- MELTER GAS TRAIN -->
-            <line x1="240" y1="222" x2="240" y2="258" stroke="var(--text-3)" stroke-width="2"/>
-            <line x1="80" y1="272" x2="360" y2="272" stroke="var(--text-2)" stroke-width="2.5"/>
-            <line x1="240" y1="258" x2="240" y2="272" stroke="var(--text-3)" stroke-width="2"/>
-            <g transform="translate(100,256)"><use href="#sw"/></g>
-            <text x="100" y="250" text-anchor="middle" font-size="7" font-weight="600" fill="var(--text-2)">LGPS</text>
-            <g transform="translate(170,272)"><use href="#mvalve"/></g>
-            <g transform="translate(300,272)"><use href="#mvalve"/></g>
-            <g transform="translate(340,256)"><use href="#sw"/></g>
-            <text x="340" y="250" text-anchor="middle" font-size="7" font-weight="600" fill="var(--text-2)">HGPS</text>
-            <line x1="360" y1="272" x2="410" y2="272" stroke="var(--text-3)" stroke-width="2"/>
-            <g transform="translate(430,272)"><use href="#blower"/></g>
-            <text x="430" y="296" text-anchor="middle" font-size="7" font-weight="600" fill="var(--text-2)">Comb. Air</text>
-            <g transform="translate(450,256)"><use href="#sw"/></g>
-            <text x="470" y="252" font-size="5.5" fill="var(--text-3)">Press. Sw</text>
-
-            <!-- CONNECTION: Melter to Holder -->
-            <line x1="240" y1="290" x2="240" y2="340" stroke="var(--border-light)" stroke-width="1.5" stroke-dasharray="6,4"/>
-            <polygon points="234,338 240,350 246,338" fill="var(--border-light)"/>
-
-            <!-- #3 HOLDER (below, centered) -->
+            <rect x="45" y="20" width="28" height="12" rx="2" fill="var(--amber)" opacity=".7"/><text x="59" y="30" text-anchor="middle" font-size="7" fill="var(--bg)">CALP</text>
+            <line x1="120" y1="130" x2="120" y2="155" stroke="var(--text-3)" stroke-width="2"/>
+            <line x1="100" y1="155" x2="200" y2="155" stroke="var(--text-3)" stroke-width="2"/>
+            <rect x="50" y="145" width="50" height="22" rx="3" fill="var(--card)" stroke="var(--border)"/><text x="75" y="160" text-anchor="middle" font-size="8" fill="var(--text-2)">STACK</text>
+            <circle cx="210" cy="155" r="12" fill="var(--card)" stroke="var(--border)"/><text x="210" y="159" text-anchor="middle" font-size="7" fill="var(--text-2)">BLR</text>
+            <rect x="50" y="185" width="140" height="22" rx="3" fill="var(--card)" stroke="var(--border)"/>
+            <text x="80" y="200" font-size="8" fill="var(--text-2)">LGPS</text><text x="170" y="200" font-size="8" fill="var(--text-2)">HGPS</text>
             <g class="eq-click" onclick="goTo('l3')">
-              <rect x="150" y="360" width="180" height="120" rx="6" fill="var(--card)" stroke="var(--purple)" stroke-width="2"/>
-              <text x="240" y="416" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">#3 HOLDER</text>
-              <text x="240" y="434" text-anchor="middle" font-size="11" fill="var(--purple)">1726 &deg;F</text>
-              <text x="240" y="452" text-anchor="middle" font-size="7" font-style="italic" fill="var(--cyan)">Click to control</text>
+              <rect x="50" y="220" width="120" height="70" rx="4" fill="var(--card)" stroke="var(--purple)" stroke-width="2"/>
+              <text x="110" y="255" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">#3 HOLDER</text>
+              <text x="110" y="272" text-anchor="middle" font-size="9" fill="var(--purple)">1726 &deg;F</text>
             </g>
-
-            <!-- North Burner (left) -->
-            <line x1="150" y1="390" x2="120" y2="380" stroke="var(--text-3)" stroke-width="2"/>
-            <g transform="translate(110,378)"><use href="#flame"/></g>
-            <text x="90" y="376" text-anchor="end" font-size="7" fill="var(--text-3)">North Burner</text>
-            <text x="90" y="385" text-anchor="end" font-size="6" fill="var(--amber)">Flame Sensor</text>
-            <g transform="translate(130,398)"><use href="#sw"/></g>
-            <text x="130" y="412" text-anchor="middle" font-size="5.5" fill="var(--text-3)">Purge Verif.</text>
-
-            <!-- South Burner (left, lower) -->
-            <line x1="150" y1="450" x2="120" y2="460" stroke="var(--text-3)" stroke-width="2"/>
-            <g transform="translate(110,458)"><use href="#flame"/></g>
-            <text x="90" y="456" text-anchor="end" font-size="7" fill="var(--text-3)">South Burner</text>
-            <text x="90" y="465" text-anchor="end" font-size="6" fill="var(--amber)">Flame Sensor</text>
-            <g transform="translate(130,440)"><use href="#sw"/></g>
-            <text x="130" y="434" text-anchor="middle" font-size="5.5" fill="var(--text-3)">Purge Verif.</text>
-
-            <!-- Center motor valve -->
-            <line x1="150" y1="420" x2="120" y2="420" stroke="var(--text-3)" stroke-width="2.5"/>
-            <g transform="translate(110,420)"><use href="#mvalve"/></g>
-            <text x="88" y="418" text-anchor="end" font-size="5.5" fill="var(--text-3)">Comb. Air Low Press.</text>
-            <text x="88" y="428" text-anchor="end" font-size="5.5" fill="var(--text-3)">Hi Fire Limit Sw</text>
-
-            <!-- BMS Signals (holder) -->
-            <rect x="470" y="380" width="80" height="52" rx="3" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
-            <text x="510" y="394" text-anchor="middle" font-size="7" font-weight="600" fill="var(--text-3)">HOLDER BMS</text>
-            <circle cx="484" cy="406" r="3" fill="none" stroke="var(--green)" stroke-width="1"/><text x="492" y="409" font-size="6" fill="var(--text-2)">Bnr 1 Flame</text>
-            <circle cx="484" cy="418" r="3" fill="none" stroke="var(--green)" stroke-width="1"/><text x="492" y="421" font-size="6" fill="var(--text-2)">Bnr 2 Flame</text>
-            <circle cx="484" cy="428" r="3" fill="none" stroke="var(--red)" stroke-width="1"/><text x="492" y="431" font-size="6" fill="var(--text-2)">Over Temp</text>
-
-            <!-- HOLDER GAS TRAIN (below holder) -->
-            <line x1="240" y1="480" x2="240" y2="520" stroke="var(--text-3)" stroke-width="2"/>
-            <line x1="100" y1="535" x2="400" y2="535" stroke="var(--text-2)" stroke-width="2.5"/>
-            <line x1="240" y1="520" x2="240" y2="535" stroke="var(--text-3)" stroke-width="2"/>
-            <g transform="translate(120,520)"><use href="#sw"/></g>
-            <text x="120" y="514" text-anchor="middle" font-size="7" font-weight="600" fill="var(--text-2)">LGPS</text>
-            <g transform="translate(190,535)"><use href="#mvalve"/></g>
-            <text x="190" y="554" text-anchor="middle" font-size="5.5" fill="var(--text-3)">Upstream SSOV</text>
-            <g transform="translate(300,535)"><use href="#mvalve"/></g>
-            <text x="300" y="554" text-anchor="middle" font-size="5.5" fill="var(--text-3)">Downstream SSOV</text>
-            <g transform="translate(380,520)"><use href="#sw"/></g>
-            <text x="380" y="514" text-anchor="middle" font-size="7" font-weight="600" fill="var(--text-2)">HGPS</text>
-
-            <!-- Legend -->
-            <g transform="translate(20,640)">
-              <text x="0" y="0" font-size="7" font-weight="600" fill="var(--text-3)">LEGEND</text>
-              <g transform="translate(0,12)"><use href="#mvalve" transform="scale(.8)"/></g><text x="16" y="16" font-size="6" fill="var(--text-3)">Motor Valve</text>
-              <g transform="translate(90,14)"><use href="#sw" transform="scale(.8)"/></g><text x="106" y="16" font-size="6" fill="var(--text-3)">Switch</text>
-              <g transform="translate(160,12)"><use href="#flame" transform="scale(.8)"/></g><text x="176" y="16" font-size="6" fill="var(--text-3)">Flame Sensor</text>
-              <g transform="translate(260,14)"><use href="#blower" transform="scale(.6)"/></g><text x="276" y="16" font-size="6" fill="var(--text-3)">Blower</text>
-            </g>
-          </svg>        </div>
+            <rect x="270" y="220" width="80" height="50" rx="3" fill="var(--card)" stroke="var(--border)"/>
+            <text x="310" y="245" text-anchor="middle" font-size="9" fill="var(--text-2)">CASTING</text><text x="310" y="258" text-anchor="middle" font-size="7" fill="var(--text-3)">Injectors</text>
+            <line x1="170" y1="260" x2="270" y2="250" stroke="var(--text-3)" stroke-width="1.5"/>
+            <text x="120" y="140" text-anchor="middle" font-size="8" font-style="italic" fill="var(--cyan)">Click to control</text>
+          </svg>
+        </div>
       </div>
     </div>
   </div>
@@ -702,7 +525,7 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
       </div>
     </div>
     <div class="ctrl-grid">
-      <div class="ctrl-col primary">
+      <div class="ctrl-col">
         <div class="c"><div class="c-title">Purge Sequence</div>
           <div class="btn-row"><button class="btn btn-p" style="flex:1">Start Purge</button><button class="btn btn-d" style="flex:1">Stop Purge</button></div></div>
         <div class="c"><div class="c-title">Ignition Sequence</div>
@@ -712,7 +535,7 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
         <div class="c"><div class="c-title">Flow Loop</div>
           <button class="btn btn-s" style="width:100%" onclick="openPopup()">Open PID Faceplate &#8250;</button></div>
       </div>
-      <div class="ctrl-col ref">
+      <div class="ctrl-col">
         <div class="c" style="flex:1"><div class="c-title">Purge Permissives</div>
           <table class="pt"><thead><tr><th>Condition</th><th style="text-align:right">Status</th></tr></thead><tbody>
             <tr><td class="cond">High Gas Flow Limit</td><td class="sc"><span class="chip ok"><span class="cd"></span>OK</span></td></tr>
@@ -793,155 +616,6 @@ body{font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-se
   </div>
 </div>
 
-<!-- ═══ THEME DRAWER ═══ -->
-<div class="theme-drawer" id="themeDrawer">
-  <div class="td-head">
-    <h3>Theme Settings</h3>
-    <button class="td-x" onclick="toggleTheme()">&times;</button>
-  </div>
-
-  <div class="td-s">
-    <h4>Mode</h4>
-    <div class="td-presets">
-      <div class="td-preset active" id="pre-dark" onclick="applyPreset('dark')">Dark</div>
-      <div class="td-preset" id="pre-light" onclick="applyPreset('light')">Light</div>
-      <div class="td-preset" id="pre-midnight" onclick="applyPreset('midnight')">Midnight</div>
-      <div class="td-preset" id="pre-warm" onclick="applyPreset('warm')">Warm</div>
-    </div>
-  </div>
-
-  <div class="td-s">
-    <h4>Font Family</h4>
-    <div class="td-font-sel" id="fontSel">
-      <button class="active" onclick="setFont(this,'Noto Sans')" style="font-family:'Noto Sans',sans-serif">Noto Sans</button>
-      <button onclick="setFont(this,'Calibri')" style="font-family:Calibri,sans-serif">Calibri</button>
-      <button onclick="setFont(this,'Arial')" style="font-family:Arial,sans-serif">Arial</button>
-      <button onclick="setFont(this,'Segoe UI')" style="font-family:'Segoe UI',sans-serif">Segoe UI</button>
-      <button onclick="setFont(this,'monospace')" style="font-family:monospace">Mono</button>
-    </div>
-  </div>
-
-  <div class="td-s">
-    <h4>Text Sizing</h4>
-    <div class="td-range">
-      <label>Values</label>
-      <input type="range" min="14" max="32" value="22" oninput="setSize('--fs-value',this)">
-      <span class="range-val" id="rv-value">22</span>
-    </div>
-    <div class="td-range">
-      <label>Table Text</label>
-      <input type="range" min="10" max="20" value="14" oninput="setSize('--fs-table',this)">
-      <span class="range-val" id="rv-table">14</span>
-    </div>
-    <div class="td-range">
-      <label>Buttons</label>
-      <input type="range" min="10" max="18" value="12" oninput="setSize('--fs-button',this)">
-      <span class="range-val" id="rv-button">12</span>
-    </div>
-    <div class="td-range">
-      <label>Labels</label>
-      <input type="range" min="8" max="14" value="10" oninput="setSize('--fs-label',this)">
-      <span class="range-val" id="rv-label">10</span>
-    </div>
-    <div class="td-range">
-      <label>Body</label>
-      <input type="range" min="10" max="18" value="12" oninput="setSize('--fs-body',this)">
-      <span class="range-val" id="rv-body">12</span>
-    </div>
-    <div class="td-range">
-      <label>Status Chips</label>
-      <input type="range" min="9" max="16" value="12" oninput="setSize('--fs-chip',this)">
-      <span class="range-val" id="rv-chip">12</span>
-    </div>
-  </div>
-
-  <div class="td-s">
-    <h4>Text Weight</h4>
-    <div class="td-r"><label>Values</label>
-      <div class="td-weight" data-var="--fw-value">
-        <button onclick="setWeight(this,400)">Regular</button>
-        <button onclick="setWeight(this,600)">Semi</button>
-        <button class="active" onclick="setWeight(this,700)">Bold</button>
-      </div>
-    </div>
-    <div class="td-r"><label>Buttons</label>
-      <div class="td-weight" data-var="--fw-button">
-        <button onclick="setWeight(this,400)">Regular</button>
-        <button class="active" onclick="setWeight(this,600)">Semi</button>
-        <button onclick="setWeight(this,700)">Bold</button>
-      </div>
-    </div>
-    <div class="td-r"><label>Labels</label>
-      <div class="td-weight" data-var="--fw-label">
-        <button onclick="setWeight(this,400)">Regular</button>
-        <button class="active" onclick="setWeight(this,600)">Semi</button>
-        <button onclick="setWeight(this,700)">Bold</button>
-      </div>
-    </div>
-    <div class="td-r"><label>Table</label>
-      <div class="td-weight" data-var="--fw-table">
-        <button class="active" onclick="setWeight(this,400)">Regular</button>
-        <button onclick="setWeight(this,600)">Semi</button>
-        <button onclick="setWeight(this,700)">Bold</button>
-      </div>
-    </div>
-    <div class="td-r"><label>Chips</label>
-      <div class="td-weight" data-var="--fw-chip">
-        <button onclick="setWeight(this,400)">Regular</button>
-        <button class="active" onclick="setWeight(this,600)">Semi</button>
-        <button onclick="setWeight(this,700)">Bold</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="td-s">
-    <h4>Surfaces</h4>
-    <div class="td-r"><label>Background</label><input type="color" data-var="--bg" value="#1a2030" oninput="sv(this)"></div>
-    <div class="td-r"><label>Panels / Sidebar</label><input type="color" data-var="--surface" value="#242b3a" oninput="sv(this)"></div>
-    <div class="td-r"><label>Cards</label><input type="color" data-var="--card" value="#2e3650" oninput="sv(this)"></div>
-    <div class="td-r"><label>Borders</label><input type="color" data-var="--border" value="#3d4762" oninput="sv(this)"></div>
-  </div>
-
-  <div class="td-s">
-    <h4>Text</h4>
-    <div class="td-r"><label>Primary</label><input type="color" data-var="--text" value="#e8ecf1" oninput="sv(this)"></div>
-    <div class="td-r"><label>Secondary</label><input type="color" data-var="--text-2" value="#9ba3b5" oninput="sv(this)"></div>
-    <div class="td-r"><label>Muted</label><input type="color" data-var="--text-3" value="#6b7489" oninput="sv(this)"></div>
-  </div>
-
-  <div class="td-s">
-    <h4>Accent &amp; Interactive</h4>
-    <div class="td-r"><label>Primary Accent</label><input type="color" data-var="--cyan" value="#22d3ee" oninput="sv(this)"></div>
-    <div class="td-r"><label>Accent Dim</label><input type="color" data-var="--cyan-dim" value="#0e7490" oninput="sv(this)"></div>
-    <div class="td-r"><label>Secondary</label><input type="color" data-var="--purple" value="#a78bfa" oninput="sv(this)"></div>
-    <div class="td-r"><label>Toggle Auto</label><input type="color" data-var="--cyan-dim" value="#0e7490" oninput="sv(this)"></div>
-    <div class="td-r"><label>Toggle Manual</label><input type="color" data-var="--purple-dim" value="#6d28d9" oninput="sv(this)"></div>
-  </div>
-
-  <div class="td-s">
-    <h4>Values &amp; Gauges</h4>
-    <div class="td-r"><label>Temperature</label><input type="color" data-var="--cyan" value="#22d3ee" oninput="sv(this)"></div>
-    <div class="td-r"><label>Output / Amber</label><input type="color" data-var="--amber" value="#f59e0b" oninput="sv(this)"></div>
-    <div class="td-r"><label>Flow / Green</label><input type="color" data-var="--green" value="#22c55e" oninput="sv(this)"></div>
-    <div class="td-r"><label>Blue</label><input type="color" data-var="--blue" value="#3b82f6" oninput="sv(this)"></div>
-  </div>
-
-  <div class="td-s">
-    <h4>Alarms</h4>
-    <div class="td-r"><label>Critical / Red</label><input type="color" data-var="--red" value="#ef4444" oninput="sv(this)"></div>
-    <div class="td-r"><label>High / Orange</label><input type="color" data-var="--orange" value="#f97316" oninput="sv(this)"></div>
-    <div class="td-r"><label>Medium / Amber</label><input type="color" data-var="--amber" value="#f59e0b" oninput="sv(this)"></div>
-    <div class="td-r"><label>OK / Green</label><input type="color" data-var="--green" value="#22c55e" oninput="sv(this)"></div>
-  </div>
-
-  <div class="td-s">
-    <h4>Status Chips</h4>
-    <div class="td-r"><label>OK Background</label><input type="color" data-var="--ok-bg" value="#0a2614" oninput="sv(this)"></div>
-    <div class="td-r"><label>OK Text</label><input type="color" data-var="--ok-text" value="#22c55e" oninput="sv(this)"></div>
-    <div class="td-r"><label>DAT Background</label><input type="color" data-var="--dat-bg" value="#242b3a" oninput="sv(this)"></div>
-  </div>
-</div>
-
 <script>
 function tick(){document.getElementById('clk').textContent=new Date().toLocaleTimeString('en-US',{hour12:false})}
 setInterval(tick,1000);tick();
@@ -979,84 +653,6 @@ function openPopup(){document.getElementById('pidPopup').classList.add('open')}
 function closePopup(){document.getElementById('pidPopup').classList.remove('open')}
 function tgPID(){var e=document.getElementById('pidTg'),m=e.classList.contains('manual');
   e.classList.toggle('manual',!m);e.classList.toggle('auto',m);e.querySelector('.thumb').textContent=m?'A':'M'}
-
-// ═══ THEME ENGINE ═══
-function toggleTheme(){
-  document.getElementById('themeDrawer').classList.toggle('open');
-}
-function sv(el){document.documentElement.style.setProperty(el.dataset.var,el.value)}
-
-// Typography
-function setFont(btn,family){
-  document.documentElement.style.setProperty('--font-family',family+',sans-serif');
-  document.querySelectorAll('#fontSel button').forEach(function(b){b.classList.remove('active')});
-  btn.classList.add('active');
-}
-function setSize(varName,inp){
-  document.documentElement.style.setProperty(varName,inp.value+'px');
-  var key=varName.replace('--fs-','');
-  var lbl=document.getElementById('rv-'+key);
-  if(lbl)lbl.textContent=inp.value;
-}
-function setWeight(btn,w){
-  var group=btn.parentElement;
-  var varName=group.dataset.var;
-  document.documentElement.style.setProperty(varName,w);
-  group.querySelectorAll('button').forEach(function(b){b.classList.remove('active')});
-  btn.classList.add('active');
-}
-
-var presets={
-  dark:{
-    '--bg':'#1a2030','--surface':'#242b3a','--card':'#2e3650','--card-hover':'#353d58',
-    '--border':'#3d4762','--border-light':'#4a567a',
-    '--text':'#e8ecf1','--text-2':'#9ba3b5','--text-3':'#6b7489',
-    '--cyan':'#22d3ee','--cyan-dim':'#0e7490','--blue':'#3b82f6','--blue-dim':'#1e40af',
-    '--green':'#22c55e','--green-dim':'#15803d','--amber':'#f59e0b','--amber-dim':'#92400e',
-    '--red':'#ef4444','--red-dim':'#991b1b','--purple':'#a78bfa','--purple-dim':'#6d28d9',
-    '--orange':'#f97316'
-  },
-  light:{
-    '--bg':'#e8ecf0','--surface':'#f4f6f8','--card':'#ffffff','--card-hover':'#f0f2f5',
-    '--border':'#c8cdd5','--border-light':'#b0b8c4',
-    '--text':'#1a1f2b','--text-2':'#4a5568','--text-3':'#718096',
-    '--cyan':'#0891b2','--cyan-dim':'#0e7490','--blue':'#2563eb','--blue-dim':'#1e40af',
-    '--green':'#16a34a','--green-dim':'#15803d','--amber':'#d97706','--amber-dim':'#92400e',
-    '--red':'#dc2626','--red-dim':'#991b1b','--purple':'#7c3aed','--purple-dim':'#6d28d9',
-    '--orange':'#ea580c'
-  },
-  midnight:{
-    '--bg':'#0a0e14','--surface':'#12161e','--card':'#1a1f2b','--card-hover':'#222837',
-    '--border':'#252d3d','--border-light':'#2d3548',
-    '--text':'#d4dae4','--text-2':'#8892a6','--text-3':'#5a6478',
-    '--cyan':'#06b6d4','--cyan-dim':'#0e7490','--blue':'#3b82f6','--blue-dim':'#1e40af',
-    '--green':'#10b981','--green-dim':'#15803d','--amber':'#f59e0b','--amber-dim':'#92400e',
-    '--red':'#f43f5e','--red-dim':'#991b1b','--purple':'#8b5cf6','--purple-dim':'#6d28d9',
-    '--orange':'#f97316'
-  },
-  warm:{
-    '--bg':'#1c1612','--surface':'#2a211a','--card':'#352b22','--card-hover':'#3e332a',
-    '--border':'#4a3d32','--border-light':'#5a4b3e',
-    '--text':'#f0e6d8','--text-2':'#b8a898','--text-3':'#8a7a6a',
-    '--cyan':'#2dd4bf','--cyan-dim':'#0d9488','--blue':'#38bdf8','--blue-dim':'#0284c7',
-    '--green':'#4ade80','--green-dim':'#15803d','--amber':'#fbbf24','--amber-dim':'#b45309',
-    '--red':'#f87171','--red-dim':'#991b1b','--purple':'#c084fc','--purple-dim':'#7e22ce',
-    '--orange':'#fb923c'
-  }
-};
-
-function applyPreset(name){
-  var p=presets[name];if(!p)return;
-  var r=document.documentElement;
-  for(var k in p)r.style.setProperty(k,p[k]);
-  // Sync pickers
-  document.querySelectorAll('#themeDrawer input[type=color]').forEach(function(inp){
-    var v=p[inp.dataset.var];if(v)inp.value=v;
-  });
-  // Highlight active preset
-  document.querySelectorAll('.td-preset').forEach(function(b){b.classList.remove('active')});
-  var el=document.getElementById('pre-'+name);if(el)el.classList.add('active');
-}
 </script>
 </body>
 </html>
